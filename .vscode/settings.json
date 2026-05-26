@@ -1,0 +1,21 @@
+{
+  "C_Cpp.intelliSenseEngine": "disabled",
+  "clangd.path": "/usr/bin/clangd",
+  "clangd.compileCommandsDir": "${workspaceFolder}/build",
+  "clangd.checkUpdates": false,
+  "clangd.trace": "verbose",
+  "clangd.arguments": [
+    "--background-index",
+    "--clang-tidy",
+    "--compile-commands-dir=${workspaceFolder}/build"
+  ],
+  "python.analysis.diagnosticMode": "workspace",
+  "python.analysis.extraPaths": [
+    "/opt/ros/humble/lib/python3.10/site-packages",
+    "/opt/ros/humble/local/lib/python3.10/dist-packages",
+    "${workspaceFolder}/install/my_bringup/lib/python3.10/site-packages",
+    "${workspaceFolder}/install/my_python_pkg/lib/python3.10/site-packages"
+  ],
+  "python.envFile": "${workspaceFolder}/.devcontainer/.python-path.env",
+  "python.terminal.activateEnvironment": false
+}

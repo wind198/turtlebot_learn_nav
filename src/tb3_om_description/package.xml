@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>tb3_om_description</name>
+  <version>0.1.0</version>
+  <description>TurtleBot model assets adapted for Gazebo Sim.</description>
+  <maintainer email="todo@example.com">tuanlh</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+    <gazebo_ros gazebo_model_path="${prefix}/share/tb3_om_description/models"/>
+  </export>
+</package>

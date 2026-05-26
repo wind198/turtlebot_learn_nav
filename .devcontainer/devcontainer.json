@@ -1,0 +1,35 @@
+{
+  "name": "ros2-humble-dev",
+  "dockerComposeFile": [
+    "../infra/docker/docker-compose.yml"
+  ],
+  "service": "ros_dev",
+  "workspaceFolder": "/ros2_ws",
+  "remoteUser": "ros",
+  "shutdownAction": "stopCompose",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "llvm-vs-code-extensions.vscode-clangd",
+        "ms-iot.vscode-ros",
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "openai.chatgpt"
+      ],
+      "settings": {
+        "C_Cpp.intelliSenseEngine": "disabled",
+        "clangd.path": "/usr/bin/clangd",
+        "clangd.compileCommandsDir": "${workspaceFolder}/build",
+        "clangd.checkUpdates": false,
+        "clangd.trace": "verbose",
+        "clangd.arguments": [
+          "--background-index",
+          "--clang-tidy",
+          "--compile-commands-dir=${workspaceFolder}/build"
+        ]
+      }
+    }
+  },
+  "postCreateCommand": "make -C make/dev-container bootstrap",
+  "postStartCommand": "bash scripts/dev-container/configure_python_ide && bash scripts/dev-container/configure_clangd_ide"
+}
