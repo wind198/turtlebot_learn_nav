@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+SRC="${ROOT}/robot_config"
+CONFIG_ROOT="${1:-${ROOT}/robot_config}"
+
+mkdir -p \
+  "${CONFIG_ROOT}/common" \
+  "${CONFIG_ROOT}/modes/sim" \
+  "${CONFIG_ROOT}/modes/real" \
+  "${CONFIG_ROOT}/robots/turtlebot_sim" \
+  "${CONFIG_ROOT}/envs/lab" \
+  "${CONFIG_ROOT}/profiles"
+
+required_files=(
+  "common/navigation.yaml"
+  "common/control.yaml"
+  "common/perception.yaml"
+  "common/localization.yaml"
+  "modes/sim/control.yaml"
+  "modes/sim/perception.yaml"
+  "modes/sim/gz_bridge.yaml"
+  "modes/real/control.yaml"
+  "modes/real/perception.yaml"
+  "robots/turtlebot_sim/description.yaml"
+  "robots/turtlebot_sim/control.yaml"
+  "robots/turtlebot_sim/sensors.yaml"
+  "robots/turtlebot_sim/navigation.yaml"
+  "envs/lab/navigation.yaml"
+  "envs/lab/localization.yaml"
+  "profiles/sim_lab_turtlebot_sim.yaml"
+)
+
+missing=0
+for rel in "${required_files[@]}"; do
+  path="${CONFIG_ROOT}/${rel}"
+  if [[ -f "${path}" ]]; then
+    echo "ok ${path}"
+  elif [[ "${CONFIG_ROOT}" != "${SRC}" && -f "${SRC}/${rel}" ]]; then
+    mkdir -p "$(dirname "${path}")"
+    cp "${SRC}/${rel}" "${path}"
+    echo "created ${path}"
+  else
+    echo "missing ${path}" >&2
+    missing=1
+  fi
+done
+
+if [[ "${missing}" -ne 0 ]]; then
+  echo "robot_config is incomplete; restore missing files from the repository starter config." >&2
+  exit 1
+fi
+
+echo "config_root=${CONFIG_ROOT}"
+echo "profile=sim_lab_turtlebot_sim mode=sim robot=turtlebot_sim env=lab"

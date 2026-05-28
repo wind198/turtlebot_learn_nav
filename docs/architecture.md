@@ -55,6 +55,29 @@ Typical local runtime:
 - ROS/Gazebo stack in the ROS workspace or dev container.
 - Go API in the same ROS-sourced shell.
 - React UI served separately by Vite during development.
+- Runtime config loaded from top-level `robot_config/`, with dev-container default `config_root=/ros2_ws/robot_config`.
+
+## Runtime Config
+
+Launch files compose external YAML config layers at startup. Package configs are defaults/fallbacks, not the active development source of truth.
+
+Default local selectors:
+
+- `profile=sim_lab_turtlebot_sim`
+- `mode=sim`
+- `robot=turtlebot_sim`
+- `env=lab`
+- `config_root=/ros2_ws/robot_config`
+
+Layer order:
+
+1. package defaults
+2. `robot_config/common/<domain>.yaml`
+3. `robot_config/modes/<mode>/<domain>.yaml`
+4. `robot_config/robots/<robot>/<domain>.yaml`
+5. `robot_config/envs/<env>/<domain>.yaml`
+6. `robot_config/profiles/<profile>.yaml`
+7. explicit launch arguments
 
 Module-level details should live beside each package when needed, for example:
 

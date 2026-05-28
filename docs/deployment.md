@@ -29,7 +29,7 @@ Future deployment can split these into separate services, but the current stack 
 
 - Go API bind address: `TB3_OM_API_ADDR`, default `:8080`.
 - React API base URL: `VITE_TB3_OM_API`, default `http://localhost:8080`.
-- ROS runtime config lives in package launch/config files.
+- ROS package config files are defaults/fallbacks; tunable deployment config lives in top-level `robot_config/`.
 
 ## CI/CD Overview
 

@@ -3,8 +3,8 @@
   "dockerComposeFile": [
     "../infra/docker/docker-compose.yml"
   ],
-  "service": "ros_dev",
-  "workspaceFolder": "/ros2_ws",
+  "service": "robot_arm_ws",
+  "workspaceFolder": "/robot_arm_ws",
   "remoteUser": "ros",
   "shutdownAction": "stopCompose",
   "customizations": {

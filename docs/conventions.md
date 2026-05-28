@@ -20,7 +20,28 @@
 - `src/`: ROS packages and backend services.
 - `react-map-ui/`: frontend application.
 - `docs/`: project-level documentation only.
+- `robot_config/`: editable starter runtime config outside ROS package source.
 - Package-specific docs should live in the package, for example `src/tb3_om_navigation/docs/`.
+
+## Runtime Configuration
+
+- Active runtime config lives outside the install/build tree.
+- Default dev root: `/ros2_ws/robot_config`.
+- Launch selectors:
+  - `config_root`
+  - `profile`
+  - `mode`
+  - `robot`
+  - `env`
+- Config layer order:
+  1. package defaults
+  2. `common/<domain>.yaml`
+  3. `modes/<mode>/<domain>.yaml`
+  4. `robots/<robot>/<domain>.yaml`
+  5. `envs/<env>/<domain>.yaml`
+  6. `profiles/<profile>.yaml`
+  7. explicit launch arguments
+- Do not put large nested runtime config directly in environment variables.
 
 ## API Conventions
 

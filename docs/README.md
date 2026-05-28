@@ -47,6 +47,23 @@ npm install
 npm run dev
 ```
 
+Initialize editable dev config:
+
+```bash
+scripts/host/init-dev-config
+```
+
+Launch with explicit runtime selectors:
+
+```bash
+ros2 launch tb3_om_bringup full.launch.py \
+  profile:=sim_lab_turtlebot_sim \
+  mode:=sim \
+  robot:=turtlebot_sim \
+  env:=lab \
+  config_root:=/ros2_ws/robot_config
+```
+
 ## Docs Map
 
 - [Architecture](architecture.md): system shape and major components
@@ -63,6 +80,7 @@ npm run dev
 - `src/`: ROS packages and Go backend
 - `react-map-ui/`: React map frontend
 - `docs/`: project-level docs
+- `robot_config/`: editable starter runtime config outside ROS package source
 - `osrf gazebo_models master turtlebot/`: original imported OSRF model source
 
 ## Module Docs

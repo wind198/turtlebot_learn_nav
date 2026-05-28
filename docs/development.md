@@ -20,6 +20,24 @@ colcon build --symlink-install
 source install/setup.bash
 ```
 
+Initialize editable dev runtime config:
+
+```bash
+scripts/host/init-dev-config
+```
+
+Runtime config edits under `robot_config/` only require launch/node restart, not rebuild.
+
+Default launch selectors:
+
+```bash
+profile=sim_lab_turtlebot_sim
+mode=sim
+robot=turtlebot_sim
+env=lab
+config_root=/ros2_ws/robot_config
+```
+
 Go API:
 
 ```bash
@@ -84,8 +102,8 @@ ros2 service list
 
 - Motion arbitration: `tb3_om_cmd_mux`
 - ADAS goal flow: `tb3_om_mission_manager`
-- Sim topics: `tb3_om_gz_sim/config/bridge.yaml`
-- Nav2 behavior: `tb3_om_navigation/config/nav2_params.yaml`
+- Sim topics: `robot_config/modes/sim/gz_bridge.yaml`
+- Nav2 behavior: `robot_config/common/navigation.yaml`
 - API requests: `src/tb3_om_web_api/cmd/server`
 - UI behavior: `react-map-ui/src`
 
@@ -93,5 +111,7 @@ ros2 service list
 
 - Keep project-level docs in `docs/`.
 - Keep package-specific details in that package folder.
+- Keep active runtime config outside `build/`, `install/`, and ROS package source; use top-level `robot_config/`.
+- Treat package `config/` files as defaults/fallbacks; tune deployment config in `robot_config/`.
 - Update [Implementation Track](implementation-track.md) when completing major work.
 - Run build checks before handing off changes.

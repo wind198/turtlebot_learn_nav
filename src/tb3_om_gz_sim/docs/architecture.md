@@ -4,7 +4,8 @@
 
 - Launch: [`../launch/sim.launch.py`](../launch/sim.launch.py)
 - World: [`../worlds/tb3_om_world.sdf`](../worlds/tb3_om_world.sdf)
-- Bridge config: [`../config/bridge.yaml`](../config/bridge.yaml)
+- Package fallback bridge config: [`../config/bridge.yaml`](../config/bridge.yaml)
+- Active sim bridge config: [`../../../robot_config/modes/sim/gz_bridge.yaml`](../../../robot_config/modes/sim/gz_bridge.yaml)
 
 ## Runtime Interactions
 

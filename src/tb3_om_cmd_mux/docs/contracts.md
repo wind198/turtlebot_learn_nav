@@ -2,7 +2,8 @@
 
 Canonical code and service specs:
 
-- [`../tb3_om_cmd_mux/cmd_mux.py`](../tb3_om_cmd_mux/cmd_mux.py)
+- [`../tb3_om_cmd_mux/interface/ros_node.py`](../tb3_om_cmd_mux/interface/ros_node.py)
+- [`../tb3_om_cmd_mux/application/cmd_mux_reducer.py`](../tb3_om_cmd_mux/application/cmd_mux_reducer.py)
 - [`../../tb3_om_interfaces/srv/SetMode.srv`](../../tb3_om_interfaces/srv/SetMode.srv)
 - [`../../tb3_om_interfaces/srv/GetMode.srv`](../../tb3_om_interfaces/srv/GetMode.srv)
 
@@ -19,6 +20,15 @@ Canonical code and service specs:
 
 - `/cmd_mux/set_mode`
 - `/cmd_mux/get_mode`
+
+## Parameters
+
+- `default_mode`
+- `teleop_topic`
+- `nav2_topic`
+- `output_topic`
+- `estop_publish_period_sec`
+- `command_timeout_sec`
 
 ## Invariants
 

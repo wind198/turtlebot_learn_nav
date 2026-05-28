@@ -3,6 +3,7 @@
 ## Run
 
 ```bash
+scripts/host/init-dev-config
 source install/setup.bash
 ros2 launch tb3_om_gz_sim sim.launch.py
 ```

@@ -1,9 +1,11 @@
 # Contracts
 
-Canonical config:
+Canonical example config:
 
 - [`../config/nav2_params.yaml`](../config/nav2_params.yaml)
 - [`../launch/navigation.launch.py`](../launch/navigation.launch.py)
+
+Active dev Nav2 config is composed from top-level `robot_config/`, starting with `common/navigation.yaml`.
 
 ## Consumed Interfaces
 

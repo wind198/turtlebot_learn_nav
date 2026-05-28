@@ -1,0 +1,13 @@
+.git
+.pytest_cache
+.vscode
+
+build
+install
+log
+
+react-map-ui/node_modules
+react-map-ui/dist
+
+**/__pycache__
+**/*.pyc

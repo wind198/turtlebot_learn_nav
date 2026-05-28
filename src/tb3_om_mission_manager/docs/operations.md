@@ -5,6 +5,7 @@
 Usually launched by bringup:
 
 ```bash
+scripts/host/init-dev-config
 source install/setup.bash
 ros2 launch tb3_om_bringup full.launch.py
 ```

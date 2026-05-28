@@ -1,0 +1,3 @@
+tb3_om_cmd_mux:
+  ros__parameters:
+    default_mode: MANUAL

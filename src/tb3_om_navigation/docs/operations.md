@@ -5,6 +5,7 @@
 Usually launched by bringup:
 
 ```bash
+scripts/host/init-dev-config
 source install/setup.bash
 ros2 launch tb3_om_bringup full.launch.py
 ```
@@ -28,4 +29,4 @@ ros2 topic echo /odom
 
 - No action server: Nav2 lifecycle/startup issue.
 - No movement: mode is not `ADAS` or cmd mux is blocking Nav2 output.
-- Poor navigation: tune `nav2_params.yaml`.
+- Poor navigation: tune `robot_config/common/navigation.yaml` or higher-precedence override files.

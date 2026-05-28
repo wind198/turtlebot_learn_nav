@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=./_common.sh
+source "${SCRIPT_DIR}/_common.sh"
+
+bash "${SCRIPT_DIR}/install-deps"
+
+BASHRC="${HOME}/.bashrc"
+SETUP_LINE="source /ros2_ws/scripts/dev-container/setup_env.sh"
+if ! grep -Fqx "${SETUP_LINE}" "${BASHRC}" 2>/dev/null; then
+  printf '\n# robot_arm dev container environment\n%s\n' "${SETUP_LINE}" >> "${BASHRC}"
+fi
+
+bash "${SCRIPT_DIR}/configure_ide"

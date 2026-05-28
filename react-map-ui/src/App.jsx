@@ -1,57 +1,65 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Crosshair, Hand, Octagon, Route, X } from "lucide-react";
+import { createApiClient } from "./apiClient";
+import { goalToMarker, mapClickToGoal } from "./coordinates";
 import "./styles.css";
 
 const API = import.meta.env.VITE_TB3_OM_API ?? "http://localhost:8080";
+const client = createApiClient(API);
 
 function App() {
   const [goal, setGoal] = useState({ x: 1.0, y: 0.0 });
   const [mode, setModeText] = useState("");
   const [mission, setMission] = useState("");
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    const ws = new WebSocket(API.replace("http", "ws") + "/stream");
+    const ws = new WebSocket(client.streamUrl());
     ws.onmessage = (event) => {
       const data = JSON.parse(event.data);
       setModeText(data.mode || "");
       setMission(data.mission || "");
+      setError(data.mode_error || data.mission_error || "");
     };
+    ws.onerror = () => setError("stream disconnected");
     return () => ws.close();
   }, []);
 
   async function setMode(nextMode) {
-    await fetch(`${API}/mode`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ mode: nextMode }),
-    });
+    setError("");
+    try {
+      await client.setMode(nextMode);
+    } catch (err) {
+      setError(err.message);
+    }
   }
 
   async function sendGoal() {
-    await setMode("ADAS");
-    await fetch(`${API}/missions`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ x: goal.x, y: goal.y, yaw_w: 1, frame: "map" }),
-    });
+    setError("");
+    try {
+      await client.setMode("ADAS");
+      await client.createMission({ x: goal.x, y: goal.y, yaw_w: 1, frame: "map" });
+    } catch (err) {
+      setError(err.message);
+    }
   }
 
   async function cancelGoal() {
-    await fetch(`${API}/missions/current`, { method: "DELETE" });
+    setError("");
+    try {
+      await client.cancelMission();
+    } catch (err) {
+      setError(err.message);
+    }
   }
 
   function chooseGoal(event) {
     const rect = event.currentTarget.getBoundingClientRect();
-    const nx = (event.clientX - rect.left) / rect.width;
-    const ny = (event.clientY - rect.top) / rect.height;
-    setGoal({ x: Number(((nx - 0.5) * 8).toFixed(2)), y: Number(((0.5 - ny) * 8).toFixed(2)) });
+    setGoal(mapClickToGoal({ clientX: event.clientX, clientY: event.clientY, rect }));
   }
 
-  const markerStyle = {
-    left: `${50 + (goal.x / 8) * 100}%`,
-    top: `${50 - (goal.y / 8) * 100}%`,
-  };
+  const markerStyle = goalToMarker(goal);
 
   return (
     <main>
@@ -70,6 +78,7 @@ function App() {
         <span>Goal: {goal.x}, {goal.y}</span>
         <span>Mode: {mode || "waiting"}</span>
         <span>Mission: {mission || "waiting"}</span>
+        {error ? <span className="error">Error: {error}</span> : null}
       </section>
     </main>
   );

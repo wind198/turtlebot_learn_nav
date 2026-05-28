@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=./_common.sh
+source "${SCRIPT_DIR}/_common.sh"
+
+sudo rosdep update
+rosdep install --from-paths src --ignore-src --rosdistro humble -y
+
+if [[ -f react-map-ui/package.json ]]; then
+  npm --prefix react-map-ui install
+fi
+
+if [[ -f src/tb3_om_web_api/go.mod ]]; then
+  (cd src/tb3_om_web_api && go mod download)
+fi

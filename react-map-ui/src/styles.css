@@ -73,3 +73,7 @@ button svg { width: 18px; height: 18px; }
   font-size: 13px;
   overflow: auto;
 }
+.error {
+  color: #b42318;
+  font-weight: 600;
+}

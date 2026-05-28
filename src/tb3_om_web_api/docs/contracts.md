@@ -3,6 +3,7 @@
 Canonical implementation:
 
 - [`../cmd/server/main.go`](../cmd/server/main.go)
+- [`../internal/api/server.go`](../internal/api/server.go)
 
 ## HTTP Endpoints
 
@@ -27,5 +28,5 @@ Source of truth:
 
 ## Compatibility
 
-- HTTP response shape is currently minimal and should be treated as unstable.
+- HTTP response shape uses `{ ok, output, error }`.
 - ROS service contracts are the canonical internal API.

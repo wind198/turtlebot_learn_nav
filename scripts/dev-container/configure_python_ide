@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=./_common.sh
+source "${SCRIPT_DIR}/_common.sh"
+
+python3 - <<'PY'
+import pathlib
+import site
+import sys
+
+paths = [p for p in sys.path if p and pathlib.Path(p).exists()]
+paths.extend(site.getsitepackages())
+pathlib.Path(".python-path.env").write_text(
+    "PYTHONPATH=" + ":".join(dict.fromkeys(paths)) + "\n",
+    encoding="utf-8",
+)
+PY

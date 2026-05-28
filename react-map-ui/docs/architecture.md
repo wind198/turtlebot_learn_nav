@@ -3,6 +3,8 @@
 ## Components
 
 - App entrypoint: [`../src/App.jsx`](../src/App.jsx)
+- API client: [`../src/apiClient.js`](../src/apiClient.js)
+- Coordinate mapping: [`../src/coordinates.js`](../src/coordinates.js)
 - Styles: [`../src/styles.css`](../src/styles.css)
 - Package config: [`../package.json`](../package.json)
 
@@ -16,6 +18,7 @@ It handles:
 - destination selection
 - mission create/cancel actions
 - WebSocket state display
+- request error display
 
 ## Boundaries
 

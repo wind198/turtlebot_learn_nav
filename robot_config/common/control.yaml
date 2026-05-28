@@ -1,0 +1,14 @@
+tb3_om_cmd_mux:
+  ros__parameters:
+    default_mode: MANUAL
+    teleop_topic: /teleop/cmd_vel
+    nav2_topic: /nav2/cmd_vel
+    output_topic: /cmd_vel
+    estop_publish_period_sec: 0.2
+    command_timeout_sec: 0.5
+
+tb3_om_mission_manager:
+  ros__parameters:
+    nav2_action_name: navigate_to_pose
+    nav2_server_wait_timeout_sec: 2.0
+    allow_replace_active: false

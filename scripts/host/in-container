@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+TARGET="${1:?usage: in-container <make-target>}"
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=./_common.sh
+source "${SCRIPT_DIR}/_common.sh"
+
+"${COMPOSE[@]}" up -d ros_dev
+"${COMPOSE[@]}" exec ros_dev bash -lc "cd /ros2_ws && make -C make/dev-container ${TARGET}"

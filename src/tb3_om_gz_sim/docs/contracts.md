@@ -1,9 +1,11 @@
 # Contracts
 
-Canonical specs:
+Canonical example specs:
 
 - [`../config/bridge.yaml`](../config/bridge.yaml)
 - [`../worlds/tb3_om_world.sdf`](../worlds/tb3_om_world.sdf)
+
+Active dev bridge config lives in top-level `robot_config`, normally `modes/sim/gz_bridge.yaml`.
 
 ## ROS Topics
 

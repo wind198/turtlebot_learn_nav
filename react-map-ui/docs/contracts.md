@@ -3,6 +3,8 @@
 Canonical implementation:
 
 - [`../src/App.jsx`](../src/App.jsx)
+- [`../src/apiClient.js`](../src/apiClient.js)
+- [`../src/coordinates.js`](../src/coordinates.js)
 
 ## API Dependency
 

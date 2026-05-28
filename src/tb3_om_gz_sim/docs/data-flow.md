@@ -5,7 +5,7 @@
 1. Launch appends model path to `GZ_SIM_RESOURCE_PATH`.
 2. Gazebo Sim starts with `tb3_om_world.sdf`.
 3. World includes `tb3_om_turtlebot`.
-4. Bridge starts from `bridge.yaml`.
+4. Bridge starts from the highest-precedence `gz_bridge.yaml`, falling back to the package bridge config.
 
 ## Command and State Flow
 
